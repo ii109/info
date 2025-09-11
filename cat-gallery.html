@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>우리집 고양이 소개</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      padding: 0px;
+      font-family: 'Jua', sans-serif;
+      background-color: #ffffff;
+    }
+
+    .box {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(91deg, rgb(234, 238, 174) 0%, rgba(148, 187, 233, 1) 67%);
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      color: #000000;
+      font-size: 48px;
+      margin-top: 30px;
+    }
+
+    .info {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      
+    }
+
+    .info img {
+      width: 800px;
+      height: 600px;
+      object-fit: cover;
+      border-radius: 10%;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .info img:hover {
+      transform: scale(1.05);
+    }
+
+    .cat-name {
+      margin-top: 20px;
+      margin-right: 35px;
+      font-size: 28px;
+      color: #444;
+      text-align: center;
+    
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 12px 24px;
+      font-size: 20px;
+      background-color: #ffb6c1;
+      border: none;
+      border-radius: 30px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      align-self: center;
+      
+    }
+
+    .btn:hover {
+      background-color: #ff8fa3;
+      transform: scale(1.1);
+      
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🐱 우리집 고양이 소개</h1>
+    <div class="info">
+      <img src="../media/j1.png" alt="고양이 1" id="catimg">
+      <div class="cat-name" id="catname">🌸 겨울이</div>
+    </div>
+    <button class="btn" onclick="cimg()">다음 내용 보기 🐾</button>
+  </div>
+
+  <script>
+    const images = [
+      { src: "../media/j1.png", name: "🌸 궁금하냥?" },
+      { src: "../media/j2.png", name: "🍓 소개냥" },
+      { src: "../media/j3.png", name: "🌼 내프로필이냥" },
+      { src: "../media/j4.png", name: "🧁 내가 좋아하는거냥" },
+      { src: "../media/j5.png", name: "🌙 내가 싫어하는거냥" },
+      { src: "../media/j6.png", name: "🍑 끝이냥" }
+    ];
+
+    let index = 0;
+
+    function cimg() {
+      index = (index + 1) % images.length;
+      document.getElementById("catimg").src = images[index].src;
+      document.getElementById("catname").textContent = images[index].name;
+    }
+  </script>
+</body>
+</html>
